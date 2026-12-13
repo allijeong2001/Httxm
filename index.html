@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>小手机 v1.0.0 · 下载</title>
+<style>
+  :root{
+    --ink:#111;--sub:#6b6b70;--muted:#9a9aa0;--line:#ebebef;
+    --bg:#fff;--soft:#f6f6f8;--accent:#111;--warn:#fff4e5;--warn-line:#ff9f0a
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;background:var(--bg);color:var(--ink);
+    padding:calc(28px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",
+                "Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+  }
+  .card{width:100%;max-width:400px}
+  .icon{width:86px;height:86px;border-radius:23px;margin:0 auto 20px;background:var(--accent);
+        display:flex;align-items:center;justify-content:center;box-shadow:0 14px 32px rgba(0,0,0,.16)}
+  .icon svg{width:42px;height:42px;stroke:#fff;fill:none;stroke-width:1.6;
+            stroke-linecap:round;stroke-linejoin:round}
+  h1{font-size:25px;letter-spacing:.5px;margin:0 0 8px;font-weight:650;text-align:center}
+  .sub{font-size:13px;color:var(--sub);margin:0 0 26px;line-height:1.75;text-align:center}
+
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    width:100%;height:56px;border-radius:16px;background:var(--accent);color:#fff;
+    font-size:17px;font-weight:650;text-decoration:none;border:0;
+    transition:transform .16s cubic-bezier(.22,1,.36,1),opacity .16s;
+    font-family:inherit;cursor:pointer
+  }
+  .btn:active{transform:scale(.975);opacity:.92}
+  .btn svg{width:19px;height:19px}
+
+  .meta{display:flex;align-items:center;justify-content:center;gap:0;margin:16px 0 0;
+        font-size:12px;color:var(--muted);flex-wrap:wrap}
+  .meta i{font-style:normal;margin:0 9px;color:#d5d5da}
+
+  .banner{display:none;margin:0 0 18px;padding:14px 15px;border-radius:13px;
+          background:var(--warn);border:1px solid rgba(255,159,10,.32);
+          font-size:13px;line-height:1.75;color:#7a4a00}
+  .banner b{color:#3d2500}
+  .banner.show{display:block}
+
+  .steps{margin:30px 0 0;padding:22px 0 0;border-top:1px solid var(--line);
+         font-size:13.5px;color:#3f3f45;line-height:1.85}
+  .steps h2{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;
+            color:var(--muted);margin:0 0 12px;font-weight:600}
+  .steps ol{margin:0;padding-left:19px}
+  .steps li{margin-bottom:7px}
+  .steps b{color:var(--ink);font-weight:600}
+  .note{margin-top:16px;padding:13px 15px;background:var(--soft);border-radius:11px;
+        font-size:12.5px;color:var(--sub);line-height:1.7}
+
+  .alt{margin:14px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
+  .alt a{color:var(--sub);text-decoration:underline;text-underline-offset:2px;
+         cursor:pointer}
+  #toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,14px);
+         background:rgba(17,17,17,.92);color:#fff;font-size:13px;padding:11px 18px;
+         border-radius:22px;opacity:0;pointer-events:none;transition:.24s;z-index:99;
+         max-width:88vw;text-align:center}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="card">
+
+  <div class="banner" id="wxBanner">
+    <b>当前在微信里打开，微信会拦截 APK 下载。</b><br>
+    请点右上角 <b>⋯</b> → 选择「<b>在浏览器打开</b>」，再点下载按钮。
+  </div>
+
+  <div class="icon">
+    <svg viewBox="0 0 24 24"><rect x="6.5" y="2" width="11" height="20" rx="2.6"/>
+      <line x1="10.5" y1="18.4" x2="13.5" y2="18.4"/></svg>
+  </div>
+
+  <h1>小手机</h1>
+  <p class="sub">AI 虚拟角色陪伴 App · 安卓版 v1.0.0<br>微信风聊天 · 粤语角色 · 多面具 · 本地存储</p>
+
+  <a class="btn" id="dl" href="javascript:void(0)" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+    </svg>
+    下载 APK 安装包
+  </a>
+
+  <div class="meta">
+    <span>50.7 MB</span><i>|</i><span>v1.0.0</span><i>|</i><span>Android 5.0+</span>
+  </div>
+
+  <div class="steps">
+    <h2>安装说明</h2>
+    <ol>
+      <li>点上方按钮，浏览器会<b>直接开始下载</b>（不会跳转别的页面）</li>
+      <li>下载完成的通知栏点一下，或在「文件管理 → Download」里找到 <b>.apk</b> 文件</li>
+      <li>若提示「禁止安装」，在弹窗里选「<b>允许来自此来源的应用</b>」</li>
+      <li>装好后返回桌面打开「小手机」，首次进入在右上角设置填入你自己的 API 渠道</li>
+    </ol>
+    <div class="note">所有聊天记录、角色与设置只保存在你手机本地，不上传任何服务器。</div>
+  </div>
+
+  <p class="alt" id="altBox" style="display:none">
+    还是没反应？<a id="copyLink">复制下载链接</a>，粘贴到手机浏览器地址栏打开。
+  </p>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function () {
+  var APK = './xiaoshouji-v1.0.0.apk';
+  var ua = navigator.userAgent || '';
+  var isWeChat = /MicroMessenger/i.test(ua);
+  var isQQ = /\bQQ\//i.test(ua) || /QQBrowser/i.test(ua);
+
+  // 分享码必须随请求带上，否则网关返回 403
+  var code = new URLSearchParams(location.search).get('sharecode') || '';
+  var apkUrl = APK + (code ? '?sharecode=' + encodeURIComponent(code) : '');
+
+  var btn = document.getElementById('dl');
+  btn.setAttribute('href', apkUrl);
+  btn.setAttribute('download', 'xiaoshouji-v1.0.0.apk');
+
+  var toastEl = document.getElementById('toast'), timer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+  }
+
+  if (isWeChat) {
+    document.getElementById('wxBanner').classList.add('show');
+  }
+
+  btn.addEventListener('click', function (e) {
+    if (isWeChat) {
+      e.preventDefault();
+      document.getElementById('wxBanner').classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      toast('请点右上角 ⋯ → 在浏览器打开');
+      return;
+    }
+    // 交给浏览器走原生下载流程（服务端已带 Content-Disposition: attachment）
+    toast('开始下载…');
+    setTimeout(function () {
+      document.getElementById('altBox').style.display = 'block';
+    }, 2500);
+  });
+
+  var cp = document.getElementById('copyLink');
+  if (cp) {
+    cp.addEventListener('click', function (e) {
+      e.preventDefault();
+      var full = location.origin + '/' + apkUrl.replace(/^\.\//, '');
+      var done = function () { toast('链接已复制'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(full).then(done, function () { toast('复制失败，请长按地址栏复制'); });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = full; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (err) { toast('复制失败，请长按地址栏复制'); }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  // 直接打开 APK 链接（?dl=1）时，立刻尝试下载，避免用户还要多点一次
+  if (/[?&]dl=1/.test(location.search) && !isWeChat) {
+    location.replace(apkUrl.replace('?', '?')); // 同源，直接跳给下载器
+  }
+})();
+</script>
+</body>
+</html>
