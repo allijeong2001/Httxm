@@ -1,0 +1,41 @@
+name: Assemble APK
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '_apk_parts/**'
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Merge parts into APK
+        run: |
+          python3 - <<'PY'
+          import base64, glob, os
+          parts = sorted(glob.glob('_apk_parts/*.b64'))
+          assert len(parts) == 95, f"expected 95 parts, got {len(parts)}"
+          with open('xiaoshouji-v1.0.0.apk','wb') as out:
+              for p in parts:
+                  with open(p,'rb') as f:
+                      out.write(base64.b64decode(f.read()))
+          size = os.path.getsize('xiaoshouji-v1.0.0.apk')
+          print('APK size:', size)
+          assert size == 53119465, f"size mismatch: {size}"
+          print('SHA256:')
+          import hashlib
+          h=hashlib.sha256()
+          with open('xiaoshouji-v1.0.0.apk','rb') as f:
+              for chunk in iter(lambda: f.read(1<<20), b''):
+                  h.update(chunk)
+          print(h.hexdigest())
+          PY
+      - name: Commit APK
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f xiaoshouji-v1.0.0.apk
+          git commit -m "assemble APK v1.0.0 from parts" || echo "no changes"
+          git push origin HEAD:main
